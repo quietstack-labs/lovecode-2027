@@ -321,6 +321,7 @@
           <button class="btn btn-primary" onclick="downloadCard('story')" data-i18n="dlStory" data-umami-event="card-download">Download 9:16 Story PNG</button>
           <button class="btn btn-gold" onclick="downloadCard('social')" data-i18n="dlSocial" data-umami-event="card-download">Download 16:9 Social PNG</button>
           <button class="btn btn-gold" onclick="shareOnX(false)" data-i18n="shareX" data-umami-event="share-x">Share on X ↗</button>
+          <button class="btn btn-ghost" onclick="shareOnThreads(false)" data-i18n="shareThreads" data-umami-event="share-threads">Share on Threads ↗</button>
           <button class="btn btn-ghost" onclick="copyChallengeLink()" data-i18n="copyLink">Copy Partner Compare Link</button>
           <button class="btn btn-ghost" onclick="retakeQuiz()" data-i18n="retake">Retake</button>
         </div>
@@ -359,6 +360,14 @@
           <li data-i18n="u3">📊 <strong>Compatibility &amp; Red/Green Flag Tracker (XLSX)</strong> — Auto-scored spreadsheet for Excel &amp; Google Sheets</li>
           <li data-i18n="u4">🧭 <strong>30-Day Secure Attachment Rewiring Plan</strong> — Printable 1-page cheat sheet + 2027 Love Roadmap</li>
         </ul>
+        <details open style="margin:0 0 18px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,0.34);border:1px solid var(--border-soft);">
+          <summary style="cursor:pointer;font-weight:800;font-size:0.86rem;color:var(--gold);letter-spacing:0.03em;" data-i18n="peekTitle">Peek Inside · 2 Verbatim Scripts from the 64-Script CSV</summary>
+          <div style="margin-top:10px;display:grid;gap:8px;font-size:0.88rem;color:#ece6f5;">
+            <div style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border-left:2px solid var(--rose);" data-i18n="peek1"><strong>LC-01 · First Date Follow-Up (Calm &amp; Direct):</strong> “Had a genuinely great time tonight — the jazz spot was a 10/10 call. Let's do a round two next week.”</div>
+            <div style="padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border-left:2px solid var(--gold);" data-i18n="peek2"><strong>LC-04 · Zero-Games Second Date Ask:</strong> “No games here — I really enjoyed tonight and would love to see you again Thursday or Saturday.”</div>
+            <div style="font-size:0.78rem;color:var(--muted);letter-spacing:0.04em;" data-i18n="peekLocked">+ 62 MORE SCRIPTS (SLOW FADE, BOUNDARIES, REPAIR) + 18P PDF + XLSX TRACKER · UNLOCK INSTANTLY</div>
+          </div>
+        </details>
         <div class="actions-row" style="margin:0;">
           <a class="btn btn-gold" href="https://playmaster72.gumroad.com/l/lovecode-2027?offer_code=CYBER40" target="_blank" rel="noopener" data-i18n="buyBtn" data-umami-event="gumroad-click">Buy on Gumroad ($5.40 with CYBER40) →</a>
         </div>
@@ -375,16 +384,16 @@
         </div>
         <div class="mini-card">
           <div>
-            <h4>💎 2027 Life &amp; Money Planner ($5.40 Live)</h4>
-            <p data-i18n="cs2">Already live on Gumroad — upgrade your 2027 money, habits &amp; goals alongside your love life.</p>
+            <h4>💎 GlowCode &amp; RaiseCode 2027 (Free B2C Cards)</h4>
+            <p data-i18n="cs2">Decode your 2027 Visual Aura (GlowCode) or Salary Leverage Gap (RaiseCode) — both free in 60s.</p>
           </div>
-          <a class="mini-link" href="https://playmaster72.gumroad.com/l/planner-2027?offer_code=CYBER40" target="_blank" rel="noopener" data-umami-event="gumroad-click">Get Live Bundle (CYBER40) →</a>
+          <a class="mini-link" href="https://quietstack-labs.github.io/glowcode-2027/" target="_blank" rel="noopener">GlowCode →</a> · <a class="mini-link" href="https://quietstack-labs.github.io/raisecode-2027/" target="_blank" rel="noopener">RaiseCode →</a>
         </div>
       </div>
     </section>
 
     <footer>
-      LoveCode 2027 by QuietStack Labs · Quiz answers stay in your browser · Cookieless usage analytics · For entertainment &amp; self-reflection
+      LoveCode 2027 by <a href="https://quietstack-labs.github.io/">QuietStack Labs</a> · <a href="https://quietstack-labs.github.io/fatecard-2027/">FateCard</a> · <a href="https://quietstack-labs.github.io/raisecode-2027/">RaiseCode</a> · <a href="https://quietstack-labs.github.io/glowcode-2027/">GlowCode</a> · <a href="https://quietstack-labs.github.io/eracard-2027/">EraCard</a> · Quiz answers stay in your browser
       <div><a href="https://github.com/quietstack-labs/lovecode-2027/issues/new" target="_blank" rel="noopener" data-umami-event="feedback-click">Feedback</a> · <a href="mailto:admin@ratingplay.cc?subject=Feedback-LoveCode%202027" target="_blank" rel="noopener" data-umami-event="feedback-click">Email feedback</a></div>
     </footer>
   </div>
@@ -414,6 +423,7 @@
         dlStory: 'Download 9:16 Story PNG',
         dlSocial: 'Download 16:9 Social PNG',
         shareX: 'Share on X ↗',
+        shareThreads: 'Share on Threads ↗',
         copyLink: 'Copy Partner Compare Link',
         retake: 'Retake',
         coupleHeading: 'Decode 2-Person Chemistry',
@@ -427,9 +437,13 @@
         u2: '💬 <strong>64 Copy-Paste Texting Scripts (Notion CSV)</strong> — Situationships, Slow Fades, Boundaries &amp; Repair',
         u3: '📊 <strong>Compatibility &amp; Red/Green Flag Tracker (XLSX)</strong> — Auto-scored spreadsheet for Excel &amp; Google Sheets',
         u4: '🧭 <strong>30-Day Secure Attachment Rewiring Plan</strong> — Printable 1-page cheat sheet + 2027 Love Roadmap',
+        peekTitle: 'Peek Inside · 2 Verbatim Scripts from the 64-Script CSV',
+        peek1: '<strong>LC-01 · First Date Follow-Up (Calm &amp; Direct):</strong> “Had a genuinely great time tonight — the jazz spot was a 10/10 call. Let\'s do a round two next week.”',
+        peek2: '<strong>LC-04 · Zero-Games Second Date Ask:</strong> “No games here — I really enjoyed tonight and would love to see you again Thursday or Saturday.”',
+        peekLocked: '+ 62 MORE SCRIPTS (SLOW FADE, BOUNDARIES, REPAIR) + 18P PDF + XLSX TRACKER · UNLOCK INSTANTLY',
         buyBtn: 'Buy on Gumroad ($5.40 with CYBER40) →',
         cs1: 'Pair your LoveCode with your 2027 Lunar & Tarot Love + Wealth Forecast card.',
-        cs2: 'Already live on Gumroad — upgrade your 2027 money, habits & goals alongside your love life.',
+        cs2: 'Decode your 2027 Visual Aura (GlowCode) or Salary Leverage Gap (RaiseCode) — both free in 60s.',
         namePlaceholder: 'Your first name or nickname (optional)',
         axes: { sec: 'Secure Grounding', anx: 'Devotion Heat', avo: 'Solo Autonomy', mag: 'Magnetic Spark' },
         labels: {
@@ -457,6 +471,7 @@
         dlStory: '9:16 인스타 스토리 PNG 저장',
         dlSocial: '16:9 X·스레드 PNG 저장',
         shareX: 'X에 결과 공유 ↗',
+        shareThreads: 'Threads에 공유 ↗',
         copyLink: '연인·썸 궁합 링크 복사',
         retake: '다시 하기',
         coupleHeading: '2인 궁합 · 케미 디코더',
@@ -470,9 +485,13 @@
         u2: '💬 <strong>상황별 복붙 카톡·대화 스크립트 64선 (노션 CSV)</strong> — 썸, 연락 뜸할 때, 경계 설정, 화해 멘트',
         u3: '📊 <strong>궁합 &amp; 레드/그린플래그 자동 계산 트래커 (XLSX)</strong> — 엑셀·구글시트 호환',
         u4: '🧭 <strong>30일 안정 애착 리와이어링 플랜</strong> — 1장 프린트 요약 치트시트 + 2027 연애 로드맵',
+        peekTitle: '키트 내부 미리보기 · 64선 실제 수록 스크립트 2종',
+        peek1: '<strong>LC-01 · 첫 데이트 직후 (담백·직진):</strong> “Had a genuinely great time tonight — the jazz spot was a 10/10 call. Let\'s do a round two next week.”',
+        peek2: '<strong>LC-04 · 밀당 없는 애프터 제안:</strong> “No games here — I really enjoyed tonight and would love to see you again Thursday or Saturday.”',
+        peekLocked: '+ 나머지 62선 (연락 뜸할 때·경계 설정·화해) + 18p PDF + 엑셀 트래커 · 결제 즉시 열기',
         buyBtn: 'Gumroad에서 구매 (CYBER40 적용 $5.40) →',
         cs1: 'LoveCode와 함께 2027 신년 연애·재물 운세 카드(FateCard 2027)도 무료로 확인하세요.',
-        cs2: 'Gumroad 즉시 구매 가능 — 2027 연애와 함께 돈·목표·습관까지 한 번에 세팅하세요.',
+        cs2: '2027 비주얼 아우라(GlowCode)와 연봉 협상력 진단(RaiseCode)도 60초 만에 무료로 확인하세요.',
         namePlaceholder: '이름 또는 닉네임 (선택)',
         axes: { sec: '안정감 (Secure)', anx: '애정 몰입 (Devotion)', avo: '독립성 (Autonomy)', mag: '마그넷 케미 (Spark)' },
         labels: {
@@ -658,17 +677,17 @@
             <button class="btn btn-primary" onclick="downloadCard('story', true)" data-umami-event="card-download">${t.dlCoupleStory}</button>
             <button class="btn btn-gold" onclick="downloadCard('social', true)" data-umami-event="card-download">${t.dlCoupleSocial}</button>
             <button class="btn btn-ghost" onclick="shareOnX(true)" data-umami-event="share-x">${lang === 'ko' ? '커플 궁합 X 공유 ↗' : 'Share Couple on X ↗'}</button>
+            <button class="btn btn-ghost" onclick="shareOnThreads(true)" data-umami-event="share-threads">${lang === 'ko' ? '커플 궁합 Threads 공유 ↗' : 'Share Couple on Threads ↗'}</button>
           </div>
         </div>
       `;
     }
 
-    function shareOnX(isCouple) {
-      if (!currentResult) return;
+    function buildSharePayload(isCouple) {
       const uname = (document.getElementById('userName').value || '').trim();
       const base = window.location.origin + window.location.pathname;
       const url = `${base}?p=${currentResult.shareCode}` + (uname ? `&n=${encodeURIComponent(uname)}` : '');
-      const arch = currentResult.archetype.name[lang] || currentResult.archetype.name.en;
+      const arch = (currentResult.archetype[lang] || currentResult.archetype.en).name;
       const text = isCouple && currentPartner
         ? (lang === 'ko'
             ? `2027 LoveCode 커플 케미 리포트: ${arch} (${currentResult.shareCode}) — 우리 궁합 점수 확인해보기`
@@ -676,7 +695,19 @@
         : (lang === 'ko'
             ? `내 2027 연애 유형은 "${arch}" (상위 ${currentResult.rarity}%) · 나랑 2인 궁합 비교해보기`
             : `My 2027 LoveCode is "${arch}" (Top ${currentResult.rarity}%) — compare your 2027 chemistry with me`);
+      return { text, url };
+    }
+
+    function shareOnX(isCouple) {
+      if (!currentResult) return;
+      const { text, url } = buildSharePayload(isCouple);
       window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function shareOnThreads(isCouple) {
+      if (!currentResult) return;
+      const { text, url } = buildSharePayload(isCouple);
+      window.open(`https://www.threads.net/intent/post?text=${encodeURIComponent(text + '\n' + url)}`, '_blank', 'noopener,noreferrer');
     }
 
     function copyChallengeLink() {
