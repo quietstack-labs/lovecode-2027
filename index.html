@@ -320,6 +320,7 @@
         <div class="actions-row">
           <button class="btn btn-primary" onclick="downloadCard('story')" data-i18n="dlStory" data-umami-event="card-download">Download 9:16 Story PNG</button>
           <button class="btn btn-gold" onclick="downloadCard('social')" data-i18n="dlSocial" data-umami-event="card-download">Download 16:9 Social PNG</button>
+          <button class="btn btn-gold" onclick="shareOnX(false)" data-i18n="shareX" data-umami-event="share-x">Share on X ↗</button>
           <button class="btn btn-ghost" onclick="copyChallengeLink()" data-i18n="copyLink">Copy Partner Compare Link</button>
           <button class="btn btn-ghost" onclick="retakeQuiz()" data-i18n="retake">Retake</button>
         </div>
@@ -412,6 +413,7 @@
         tabCouple: '2-Person Chemistry',
         dlStory: 'Download 9:16 Story PNG',
         dlSocial: 'Download 16:9 Social PNG',
+        shareX: 'Share on X ↗',
         copyLink: 'Copy Partner Compare Link',
         retake: 'Retake',
         coupleHeading: 'Decode 2-Person Chemistry',
@@ -454,6 +456,7 @@
         tabCouple: '2인 궁합 디코더',
         dlStory: '9:16 인스타 스토리 PNG 저장',
         dlSocial: '16:9 X·스레드 PNG 저장',
+        shareX: 'X에 결과 공유 ↗',
         copyLink: '연인·썸 궁합 링크 복사',
         retake: '다시 하기',
         coupleHeading: '2인 궁합 · 케미 디코더',
@@ -654,9 +657,26 @@
           <div class="actions-row" style="margin-bottom:0;">
             <button class="btn btn-primary" onclick="downloadCard('story', true)" data-umami-event="card-download">${t.dlCoupleStory}</button>
             <button class="btn btn-gold" onclick="downloadCard('social', true)" data-umami-event="card-download">${t.dlCoupleSocial}</button>
+            <button class="btn btn-ghost" onclick="shareOnX(true)" data-umami-event="share-x">${lang === 'ko' ? '커플 궁합 X 공유 ↗' : 'Share Couple on X ↗'}</button>
           </div>
         </div>
       `;
+    }
+
+    function shareOnX(isCouple) {
+      if (!currentResult) return;
+      const uname = (document.getElementById('userName').value || '').trim();
+      const base = window.location.origin + window.location.pathname;
+      const url = `${base}?p=${currentResult.shareCode}` + (uname ? `&n=${encodeURIComponent(uname)}` : '');
+      const arch = currentResult.archetype.name[lang] || currentResult.archetype.name.en;
+      const text = isCouple && currentPartner
+        ? (lang === 'ko'
+            ? `2027 LoveCode 커플 케미 리포트: ${arch} (${currentResult.shareCode}) — 우리 궁합 점수 확인해보기`
+            : `2027 LoveCode Couple Chemistry: ${arch} (${currentResult.shareCode}) — compare our 2027 dating chemistry`)
+        : (lang === 'ko'
+            ? `내 2027 연애 유형은 "${arch}" (상위 ${currentResult.rarity}%) · 나랑 2인 궁합 비교해보기`
+            : `My 2027 LoveCode is "${arch}" (Top ${currentResult.rarity}%) — compare your 2027 chemistry with me`);
+      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank', 'noopener,noreferrer');
     }
 
     function copyChallengeLink() {
