@@ -249,6 +249,7 @@
     }
     canvas#exportCanvas { display: none; }
   </style>
+  <script defer src="https://analytics.ratingplay.cc/script.js" data-website-id="f09cc432-5fee-4ad2-9967-1f3184823564" data-domains="quietstack-labs.github.io" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
 </head>
 <body>
   <div class="wrap">
@@ -310,8 +311,8 @@
         <div class="insights-grid" id="insightsGrid"></div>
 
         <div class="actions-row">
-          <button class="btn btn-primary" onclick="downloadCard('story')" data-i18n="dlStory">Download 9:16 Story PNG</button>
-          <button class="btn btn-gold" onclick="downloadCard('social')" data-i18n="dlSocial">Download 16:9 Social PNG</button>
+          <button class="btn btn-primary" onclick="downloadCard('story')" data-i18n="dlStory" data-umami-event="card-download">Download 9:16 Story PNG</button>
+          <button class="btn btn-gold" onclick="downloadCard('social')" data-i18n="dlSocial" data-umami-event="card-download">Download 16:9 Social PNG</button>
           <button class="btn btn-ghost" onclick="copyChallengeLink()" data-i18n="copyLink">Copy Partner Compare Link</button>
           <button class="btn btn-ghost" onclick="retakeQuiz()" data-i18n="retake">Retake</button>
         </div>
@@ -351,7 +352,7 @@
           <li data-i18n="u4">🧭 <strong>30-Day Secure Attachment Rewiring Plan</strong> — Printable 1-page cheat sheet + 2027 Love Roadmap</li>
         </ul>
         <div class="actions-row" style="margin:0;">
-          <a class="btn btn-gold" href="https://playmaster72.gumroad.com/l/lovecode-2027?offer_code=CYBER40" target="_blank" rel="noopener" data-i18n="buyBtn">Buy on Gumroad ($5.40 with CYBER40) →</a>
+          <a class="btn btn-gold" href="https://playmaster72.gumroad.com/l/lovecode-2027?offer_code=CYBER40" target="_blank" rel="noopener" data-i18n="buyBtn" data-umami-event="gumroad-click">Buy on Gumroad ($5.40 with CYBER40) →</a>
         </div>
       </div>
 
@@ -369,13 +370,13 @@
             <h4>💎 2027 Life &amp; Money Planner ($5.40 Live)</h4>
             <p data-i18n="cs2">Already live on Gumroad — upgrade your 2027 money, habits &amp; goals alongside your love life.</p>
           </div>
-          <a class="mini-link" href="https://playmaster72.gumroad.com/l/planner-2027?offer_code=CYBER40" target="_blank" rel="noopener">Get Live Bundle (CYBER40) →</a>
+          <a class="mini-link" href="https://playmaster72.gumroad.com/l/planner-2027?offer_code=CYBER40" target="_blank" rel="noopener" data-umami-event="gumroad-click">Get Live Bundle (CYBER40) →</a>
         </div>
       </div>
     </section>
 
     <footer>
-      LoveCode 2027 by QuietStack Labs · 100% client-side, zero tracking · For entertainment &amp; self-reflection
+      LoveCode 2027 by QuietStack Labs · Quiz answers stay in your browser · Cookieless usage analytics · For entertainment &amp; self-reflection
     </footer>
   </div>
 
@@ -643,8 +644,8 @@
             <div class="insight-card"><div class="insight-label">${lang === 'ko' ? '🔑 2027 커플 치트키' : '🔑 2027 Couple Ritual'}</div><div class="insight-text">${c.ritual[lang]}</div></div>
           </div>
           <div class="actions-row" style="margin-bottom:0;">
-            <button class="btn btn-primary" onclick="downloadCard('story', true)">${t.dlCoupleStory}</button>
-            <button class="btn btn-gold" onclick="downloadCard('social', true)">${t.dlCoupleSocial}</button>
+            <button class="btn btn-primary" onclick="downloadCard('story', true)" data-umami-event="card-download">${t.dlCoupleStory}</button>
+            <button class="btn btn-gold" onclick="downloadCard('social', true)" data-umami-event="card-download">${t.dlCoupleSocial}</button>
           </div>
         </div>
       `;
