@@ -1,0 +1,4 @@
+product/
+release/
+build_kit.py
+__pycache__/

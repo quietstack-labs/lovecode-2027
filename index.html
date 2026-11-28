@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoveCode 2027 — Viral Dating Archetype &amp; Chemistry Decoder</title>
+  <meta name="description" content="Decode your 2027 Dating Archetype, Attachment Balance &amp; 2-Person Chemistry Score in 60 seconds. Export IG Story &amp; Social cards free." />
+  <meta property="og:title" content="LoveCode 2027 — Dating Archetype &amp; 2-Person Chemistry Decoder" />
+  <meta property="og:description" content="8 psychology scenarios -> your 2027 Love Archetype, Red/Green Flag Radar, and Partner Chemistry Card." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://quietstack-labs.github.io/lovecode-2027/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230d0914'/><text x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-size='34' fill='%23f43f5e'>♥</text></svg>" />
+  <style>
+    :root {
+      --bg: #08060e;
+      --bg2: #120d1d;
+      --card: rgba(24, 18, 36, 0.88);
+      --border: rgba(244, 63, 94, 0.24);
+      --border-soft: rgba(255, 255, 255, 0.09);
+      --text: #faf7ff;
+      --muted: #b6aac8;
+      --rose: #f43f5e;
+      --rose-light: #fb7185;
+      --gold: #e8c488;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(244, 63, 94, 0.20), transparent 60%),
+        radial-gradient(800px 500px at 85% 0%, rgba(167, 139, 250, 0.16), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 20px 18px 80px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 10px 0 22px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em; font-size: 1.05rem; }
+    .brand-dot {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--rose), var(--violet));
+      display: grid; place-items: center; font-size: 16px;
+      box-shadow: 0 6px 20px rgba(244, 63, 94, 0.35);
+    }
+    .lang-toggle {
+      display: inline-flex; background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border-soft); border-radius: 999px; padding: 3px;
+    }
+    .lang-btn {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--rose); color: #fff; }
+
+    .banner-challenge {
+      display: none; margin-bottom: 18px; padding: 14px 18px;
+      border-radius: 16px; border: 1px solid rgba(232,196,136,0.45);
+      background: linear-gradient(135deg, rgba(244,63,94,0.16), rgba(232,196,136,0.10));
+      font-size: 0.94rem;
+    }
+    .banner-challenge strong { color: var(--gold); }
+
+    .hero {
+      text-align: center; padding: 28px 16px 24px;
+      border-radius: 26px; background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--gold); background: rgba(232,196,136,0.12);
+      border: 1px solid rgba(232,196,136,0.3); padding: 6px 13px; border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", "Apple SD Gothic Neo", serif;
+      font-size: clamp(1.9rem, 5vw, 2.85rem); line-height: 1.15;
+      margin-bottom: 12px; letter-spacing: -0.02em;
+    }
+    h1 .grad {
+      background: linear-gradient(90deg, #fda4af, #e8c488, #c4b5fd);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .sub { color: var(--muted); max-width: 600px; margin: 0 auto 22px; font-size: 1rem; }
+
+    .name-row {
+      display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .input {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border-soft);
+      color: var(--text); padding: 12px 16px; border-radius: 12px; font-size: 0.96rem;
+      min-width: 220px; outline: none;
+    }
+    .input:focus { border-color: var(--rose-light); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 13px; font-weight: 800; font-size: 0.96rem;
+      border: 0; cursor: pointer; transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #fff; box-shadow: 0 10px 28px rgba(244, 63, 94, 0.35);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #e8c488, #d4a056);
+      color: #16101c; box-shadow: 0 10px 28px rgba(232, 196, 136, 0.25);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.07); color: var(--text);
+      border: 1px solid var(--border-soft);
+    }
+    .trust-row {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 16px;
+      margin-top: 18px; color: var(--muted); font-size: 0.82rem;
+    }
+
+    .panel {
+      display: none; margin-top: 22px; padding: 24px;
+      border-radius: 24px; background: var(--card); border: 1px solid var(--border-soft);
+    }
+    .panel.active { display: block; }
+
+    .progress-bar {
+      height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08);
+      overflow: hidden; margin-bottom: 18px;
+    }
+    .progress-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+      transition: width 0.25s ease;
+    }
+    .q-meta { display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; }
+    .q-title { font-size: 1.28rem; font-weight: 800; margin-bottom: 18px; line-height: 1.38; }
+    .options { display: grid; gap: 11px; }
+    .opt-btn {
+      text-align: left; width: 100%; padding: 15px 17px; border-radius: 15px;
+      background: rgba(255,255,255,0.045); border: 1px solid var(--border-soft);
+      color: var(--text); font-size: 0.96rem; line-height: 1.45; cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+    .opt-btn:hover { border-color: var(--rose-light); background: rgba(244, 63, 94, 0.12); transform: translateX(2px); }
+
+    .tabs {
+      display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 0.88rem;
+      background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid var(--border-soft); cursor: pointer;
+    }
+    .tab-btn.active { background: var(--rose); color: #fff; border-color: transparent; }
+
+    .result-hero {
+      padding: 24px; border-radius: 20px;
+      background: linear-gradient(145deg, rgba(244,63,94,0.16), rgba(167,139,250,0.12) 55%, rgba(232,196,136,0.10));
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      margin-bottom: 18px;
+    }
+    .code-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem; font-weight: 800; color: var(--gold);
+      background: rgba(0,0,0,0.35); padding: 5px 12px; border-radius: 999px;
+      border: 1px solid rgba(232,196,136,0.35); margin-bottom: 10px;
+    }
+    .arch-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 4.5vw, 2.4rem); margin-bottom: 6px;
+    }
+    .arch-tagline { color: #e9dff6; font-size: 1.02rem; margin-bottom: 16px; }
+
+    .axes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .axis-box {
+      background: rgba(0,0,0,0.28); border: 1px solid var(--border-soft);
+      border-radius: 14px; padding: 12px 14px;
+    }
+    .axis-head { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 7px; font-weight: 700; }
+    .bar-bg { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .bar-fg { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--rose), var(--gold)); }
+
+    .insights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .insight-card {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border-soft);
+      border-radius: 16px; padding: 15px;
+    }
+    .insight-label { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 5px; }
+    .insight-text { font-size: 0.93rem; color: #ece6f5; }
+
+    .actions-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+    .toast {
+      display: none; font-size: 0.85rem; color: var(--emerald); margin-top: 6px; font-weight: 700;
+    }
+
+    .couple-box {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px; margin-bottom: 18px;
+    }
+    .score-trio {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0;
+    }
+    .score-pill {
+      text-align: center; padding: 14px 10px; border-radius: 15px;
+      background: rgba(0,0,0,0.34); border: 1px solid var(--border-soft);
+    }
+    .score-num { font-size: 1.7rem; font-weight: 900; color: var(--gold); }
+    .score-cap { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    .upsell {
+      margin-top: 28px; padding: 26px; border-radius: 24px;
+      background: linear-gradient(145deg, rgba(232,196,136,0.13), rgba(244,63,94,0.14));
+      border: 1px solid rgba(232, 196, 136, 0.42);
+    }
+    .upsell-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+    .price-tag { text-align: right; }
+    .price-old { text-decoration: line-through; color: var(--muted); font-size: 0.95rem; margin-right: 6px; }
+    .price-now { font-size: 1.8rem; font-weight: 900; color: var(--gold); }
+    .upsell-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 16px 0 20px; list-style: none; }
+    .upsell-list li {
+      background: rgba(0,0,0,0.26); border: 1px solid var(--border-soft);
+      padding: 11px 13px; border-radius: 12px; font-size: 0.9rem;
+    }
+
+    .cross-sell {
+      margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;
+    }
+    .mini-card {
+      padding: 16px; border-radius: 16px; background: rgba(255,255,255,0.035);
+      border: 1px solid var(--border-soft); display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .mini-card h4 { font-size: 0.98rem; color: var(--gold); }
+    .mini-card p { font-size: 0.86rem; color: var(--muted); }
+    .mini-link { font-size: 0.85rem; font-weight: 800; color: var(--rose-light); }
+
+    footer {
+      text-align: center; margin-top: 40px; color: var(--muted); font-size: 0.82rem;
+    }
+    canvas#exportCanvas { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot">♥</span>
+        <span>LoveCode 2027</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button class="lang-btn active" id="langEn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="langKo" onclick="setLang('ko')">한국어</button>
+      </div>
+    </header>
+
+    <div id="challengeBanner" class="banner-challenge"></div>
+
+    <!-- HERO / START -->
+    <section id="startSection" class="hero">
+      <div class="pill" data-i18n="pill">2027 Viral Dating &amp; Chemistry Decoder</div>
+      <h1 data-i18n="heroTitle">Decode Your <span class="grad">LoveCode 2027</span> &amp; Partner Chemistry</h1>
+      <p class="sub" data-i18n="heroSub">8 razor-sharp psychology scenarios reveal your Dating Archetype, Attachment Balance, Hidden Red Flag, and 2-Person Compatibility Card — exportable for IG Stories &amp; X in 1 click.</p>
+      <div class="name-row">
+        <input id="userName" class="input" maxlength="24" placeholder="Your first name or nickname (optional)" />
+        <button class="btn btn-primary" onclick="startQuiz()" data-i18n="startBtn">Start 60-Second Test →</button>
+      </div>
+      <div class="trust-row">
+        <span data-i18n="t1">✓ 100% Free &amp; Private (runs in your browser)</span>
+        <span data-i18n="t2">✓ 1080×1920 IG Story &amp; X PNG Card</span>
+        <span data-i18n="t3">✓ 2-Person Crush/Partner Compare Link</span>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quizSection" class="panel">
+      <div class="q-meta">
+        <span id="qCounter">Question 1 / 8</span>
+        <span id="qPct">12%</span>
+      </div>
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      <div id="qTitle" class="q-title"></div>
+      <div id="qOptions" class="options"></div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="resultSection" class="panel">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabSoloBtn" onclick="switchTab('solo')" data-i18n="tabSolo">My LoveCode Card</button>
+        <button class="tab-btn" id="tabCoupleBtn" onclick="switchTab('couple')" data-i18n="tabCouple">2-Person Chemistry</button>
+      </div>
+
+      <div id="soloPane">
+        <div class="result-hero">
+          <div class="code-badge" id="resCode">LC-VS5555 · TOP 11%</div>
+          <h2 class="arch-name" id="resName">Velvet Strategist</h2>
+          <p class="arch-tagline" id="resTagline"></p>
+          <div class="axes-grid" id="axesGrid"></div>
+        </div>
+
+        <div class="insights-grid" id="insightsGrid"></div>
+
+        <div class="actions-row">
+          <button class="btn btn-primary" onclick="downloadCard('story')" data-i18n="dlStory">Download 9:16 Story PNG</button>
+          <button class="btn btn-gold" onclick="downloadCard('social')" data-i18n="dlSocial">Download 16:9 Social PNG</button>
+          <button class="btn btn-ghost" onclick="copyChallengeLink()" data-i18n="copyLink">Copy Partner Compare Link</button>
+          <button class="btn btn-ghost" onclick="retakeQuiz()" data-i18n="retake">Retake</button>
+        </div>
+        <div id="copyToast" class="toast"></div>
+      </div>
+
+      <div id="couplePane" style="display:none;">
+        <div class="couple-box">
+          <h3 style="margin-bottom:8px;" data-i18n="coupleHeading">Decode 2-Person Chemistry</h3>
+          <p style="color:var(--muted);font-size:0.92rem;margin-bottom:14px;" data-i18n="coupleSub">Enter your partner’s or crush’s 6-character LoveCode (e.g. MM4658) — or send them your compare link so they can take the 60s test!</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+            <input id="partnerNameInput" class="input" maxlength="20" placeholder="Partner / Crush name" style="min-width:160px;" />
+            <input id="partnerCodeInput" class="input" maxlength="10" placeholder="Code e.g. MM4658" style="min-width:160px;text-transform:uppercase;" />
+            <button class="btn btn-primary" onclick="runCompare()" data-i18n="compareBtn">Decode Chemistry</button>
+          </div>
+          <div id="coupleOutput"></div>
+        </div>
+      </div>
+
+      <!-- PAID UPSELL -->
+      <div class="upsell">
+        <div class="upsell-head">
+          <div>
+            <div class="pill" style="margin-bottom:8px;" data-i18n="upsellPill">CYBER WEEK 40% OFF · CODE: CYBER40</div>
+            <h3 style="font-size:1.45rem;font-family:Georgia,serif;" data-i18n="upsellTitle">LoveCode 2027 Complete Dating &amp; Relationship Playbook</h3>
+            <p style="color:#e9dff6;font-size:0.94rem;margin-top:4px;" data-i18n="upsellSub">Turn your archetype into real dates, zero mixed signals, and calmer relationships all year.</p>
+          </div>
+          <div class="price-tag">
+            <div><span class="price-old">$9</span><span class="price-now">$5.40</span></div>
+            <div style="font-size:0.78rem;color:var(--muted);" data-i18n="instantDl">Instant ZIP Download (PDF + XLSX + Notion)</div>
+          </div>
+        </div>
+        <ul class="upsell-list">
+          <li data-i18n="u1">📘 <strong>18-Page Full Playbook PDF</strong> — All 8 Archetypes, Shadow Triggers &amp; 8×8 Chemistry Matrix</li>
+          <li data-i18n="u2">💬 <strong>64 Copy-Paste Texting Scripts (Notion CSV)</strong> — Situationships, Slow Fades, Boundaries &amp; Repair</li>
+          <li data-i18n="u3">📊 <strong>Compatibility &amp; Red/Green Flag Tracker (XLSX)</strong> — Auto-scored spreadsheet for Excel &amp; Google Sheets</li>
+          <li data-i18n="u4">🧭 <strong>30-Day Secure Attachment Rewiring Plan</strong> — Printable 1-page cheat sheet + 2027 Love Roadmap</li>
+        </ul>
+        <div class="actions-row" style="margin:0;">
+          <a class="btn btn-gold" href="https://playmaster72.gumroad.com/l/lovecode-2027?offer_code=CYBER40" target="_blank" rel="noopener" data-i18n="buyBtn">Get the Full Playbook ($5.40 with CYBER40) →</a>
+        </div>
+      </div>
+
+      <!-- LIVE CROSS-SELL -->
+      <div class="cross-sell">
+        <div class="mini-card">
+          <div>
+            <h4>✨ FateCard 2027 (Free 2027 Fortune Card)</h4>
+            <p data-i18n="cs1">Pair your LoveCode with your 2027 Lunar &amp; Tarot Love + Wealth Forecast card.</p>
+          </div>
+          <a class="mini-link" href="https://quietstack-labs.github.io/fatecard-2027/" target="_blank" rel="noopener">Open FateCard 2027 →</a>
+        </div>
+        <div class="mini-card">
+          <div>
+            <h4>💎 2027 Life &amp; Money Planner ($5.40 Live)</h4>
+            <p data-i18n="cs2">Already live on Gumroad — upgrade your 2027 money, habits &amp; goals alongside your love life.</p>
+          </div>
+          <a class="mini-link" href="https://playmaster72.gumroad.com/l/planner-2027?offer_code=CYBER40" target="_blank" rel="noopener">Get Live Bundle (CYBER40) →</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      LoveCode 2027 by QuietStack Labs · 100% client-side, zero tracking · For entertainment &amp; self-reflection
+    </footer>
+  </div>
+
+  <canvas id="exportCanvas"></canvas>
+  <script src="./engine.js"></script>
+  <script>
+    const E = window.LoveCodeEngine;
+    let lang = (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
+    let qIndex = 0;
+    let answers = [];
+    let currentResult = null;
+    let currentPartner = null;
+    let lastComparison = null;
+
+    const I18N = {
+      en: {
+        pill: '2027 Viral Dating & Chemistry Decoder',
+        heroTitle: 'Decode Your <span class="grad">LoveCode 2027</span> &amp; Partner Chemistry',
+        heroSub: '8 razor-sharp psychology scenarios reveal your Dating Archetype, Attachment Balance, Hidden Red Flag, and 2-Person Compatibility Card — exportable for IG Stories &amp; X in 1 click.',
+        startBtn: 'Start 60-Second Test →',
+        t1: '✓ 100% Free & Private (runs in your browser)',
+        t2: '✓ 1080×1920 IG Story & X PNG Card',
+        t3: '✓ 2-Person Crush/Partner Compare Link',
+        tabSolo: 'My LoveCode Card',
+        tabCouple: '2-Person Chemistry',
+        dlStory: 'Download 9:16 Story PNG',
+        dlSocial: 'Download 16:9 Social PNG',
+        copyLink: 'Copy Partner Compare Link',
+        retake: 'Retake',
+        coupleHeading: 'Decode 2-Person Chemistry',
+        coupleSub: 'Enter your partner’s or crush’s 6-character LoveCode (e.g. MM4658) — or send them your compare link so they can take the 60s test!',
+        compareBtn: 'Decode Chemistry',
+        upsellPill: 'CYBER WEEK 40% OFF · CODE: CYBER40',
+        upsellTitle: 'LoveCode 2027 Complete Dating & Relationship Playbook',
+        upsellSub: 'Turn your archetype into real dates, zero mixed signals, and calmer relationships all year.',
+        instantDl: 'Instant ZIP Download (PDF + XLSX + Notion)',
+        u1: '📘 <strong>18-Page Full Playbook PDF</strong> — All 8 Archetypes, Shadow Triggers &amp; 8×8 Chemistry Matrix',
+        u2: '💬 <strong>64 Copy-Paste Texting Scripts (Notion CSV)</strong> — Situationships, Slow Fades, Boundaries &amp; Repair',
+        u3: '📊 <strong>Compatibility &amp; Red/Green Flag Tracker (XLSX)</strong> — Auto-scored spreadsheet for Excel &amp; Google Sheets',
+        u4: '🧭 <strong>30-Day Secure Attachment Rewiring Plan</strong> — Printable 1-page cheat sheet + 2027 Love Roadmap',
+        buyBtn: 'Get the Full Playbook ($5.40 with CYBER40) →',
+        cs1: 'Pair your LoveCode with your 2027 Lunar & Tarot Love + Wealth Forecast card.',
+        cs2: 'Already live on Gumroad — upgrade your 2027 money, habits & goals alongside your love life.',
+        namePlaceholder: 'Your first name or nickname (optional)',
+        axes: { sec: 'Secure Grounding', anx: 'Devotion Heat', avo: 'Solo Autonomy', mag: 'Magnetic Spark' },
+        labels: {
+          superpower: 'Green Flag Superpower',
+          redFlag: 'Hidden Red Flag Pattern',
+          idealMatch: 'Best 2027 Match',
+          forecast: '2027 Love Forecast',
+          dateVibe: 'Signature Date Vibe'
+        },
+        copied: 'Compare link copied! Send it to your crush, partner, or group chat.',
+        invalidCode: 'Enter a valid 6-character LoveCode (e.g. VS5467 or MM4658).',
+        dlCoupleStory: 'Download Couple Story PNG',
+        dlCoupleSocial: 'Download Couple Social PNG'
+      },
+      ko: {
+        pill: '2027 연애 유형 · 애착 · 2인 궁합 바이럴 진단',
+        heroTitle: '나의 <span class="grad">LoveCode 2027</span> &amp; 2인 케미 리포트',
+        heroSub: '8가지 현실 연애 심리 시나리오로 나의 연애 아키타입, 애착 밸런스, 숨겨진 레드플래그, 2인 궁합 점수를 60초 만에 확인하고 인스타 스토리·X 카드로 저장하세요.',
+        startBtn: '60초 무료 진단 시작 →',
+        t1: '✓ 100% 무료 · 브라우저 내 즉시 처리',
+        t2: '✓ 1080×1920 인스타 스토리 & X 카드 저장',
+        t3: '✓ 썸·연인 2인 궁합 비교 링크 생성',
+        tabSolo: '내 LoveCode 카드',
+        tabCouple: '2인 궁합 디코더',
+        dlStory: '9:16 인스타 스토리 PNG 저장',
+        dlSocial: '16:9 X·스레드 PNG 저장',
+        copyLink: '연인·썸 궁합 링크 복사',
+        retake: '다시 하기',
+        coupleHeading: '2인 궁합 · 케미 디코더',
+        coupleSub: '상대방의 6자리 LoveCode(예: MM4658)를 입력하거나, 내 비교 링크를 보내 60초 테스트 후 바로 궁합을 확인하세요!',
+        compareBtn: '궁합 분석하기',
+        upsellPill: '사이버 위크 40% 할인 · 코드: CYBER40',
+        upsellTitle: 'LoveCode 2027 연애·애착·카톡 실전 풀 플레이북',
+        upsellSub: '내 유형의 연애 패턴을 실전 데이트·밀당 종결·안정적 관계로 바꾸는 완전 키트.',
+        instantDl: '즉시 다운로드 ZIP (18p PDF + 엑셀 + 노션 CSV)',
+        u1: '📘 <strong>18페이지 풀 플레이북 PDF</strong> — 8대 아키타입 심층 분석 &amp; 8×8 전체 궁합 매트릭스',
+        u2: '💬 <strong>상황별 복붙 카톡·대화 스크립트 64선 (노션 CSV)</strong> — 썸, 연락 뜸할 때, 경계 설정, 화해 멘트',
+        u3: '📊 <strong>궁합 &amp; 레드/그린플래그 자동 계산 트래커 (XLSX)</strong> — 엑셀·구글시트 호환',
+        u4: '🧭 <strong>30일 안정 애착 리와이어링 플랜</strong> — 1장 프린트 요약 치트시트 + 2027 연애 로드맵',
+        buyBtn: '풀 플레이북 받기 (CYBER40 적용 $5.40) →',
+        cs1: 'LoveCode와 함께 2027 신년 연애·재물 운세 카드(FateCard 2027)도 무료로 확인하세요.',
+        cs2: 'Gumroad 즉시 구매 가능 — 2027 연애와 함께 돈·목표·습관까지 한 번에 세팅하세요.',
+        namePlaceholder: '이름 또는 닉네임 (선택)',
+        axes: { sec: '안정감 (Secure)', anx: '애정 몰입 (Devotion)', avo: '독립성 (Autonomy)', mag: '마그넷 케미 (Spark)' },
+        labels: {
+          superpower: '그린플래그 슈퍼파워',
+          redFlag: '숨겨진 레드플래그 패턴',
+          idealMatch: '2027 최고 궁합 유형',
+          forecast: '2027 연애 운세 포인트',
+          dateVibe: '찰떡 데이트 바이브'
+        },
+        copied: '2인 궁합 링크가 복사되었습니다! 연인·썸·친구에게 바로 보내보세요.',
+        invalidCode: '올바른 6자리 LoveCode(예: VS5467, MM4658)를 입력해 주세요.',
+        dlCoupleStory: '커플 9:16 스토리 PNG 저장',
+        dlCoupleSocial: '커플 16:9 공유 PNG 저장'
+      }
+    };
+
+    function applyI18n() {
+      const t = I18N[lang];
+      document.getElementById('langEn').classList.toggle('active', lang === 'en');
+      document.getElementById('langKo').classList.toggle('active', lang === 'ko');
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.innerHTML = t[key];
+      });
+      document.getElementById('userName').placeholder = t.namePlaceholder;
+      renderChallengeBanner();
+      if (document.getElementById('quizSection').classList.contains('active')) renderQuestion();
+      if (currentResult) renderResult();
+      if (lastComparison) renderCoupleOutput();
+    }
+
+    function setLang(next) {
+      lang = next;
+      applyI18n();
+    }
+
+    function checkUrlPartner() {
+      const params = new URLSearchParams(window.location.search);
+      const pCode = params.get('p');
+      const pName = (params.get('n') || '').slice(0, 20);
+      if (pCode) {
+        const decoded = E.decodeShareCode(pCode);
+        if (decoded) {
+          currentPartner = { ...decoded, name: pName || (lang === 'ko' ? '상대방' : 'Your Match') };
+          document.getElementById('partnerCodeInput').value = decoded.shareCode;
+          if (pName) document.getElementById('partnerNameInput').value = pName;
+        }
+      }
+      renderChallengeBanner();
+    }
+
+    function renderChallengeBanner() {
+      const el = document.getElementById('challengeBanner');
+      if (!currentPartner) { el.style.display = 'none'; return; }
+      const pArch = currentPartner.archetype[lang].name;
+      el.style.display = 'block';
+      el.innerHTML = lang === 'ko'
+        ? `💘 <strong>${escapeHtml(currentPartner.name)}</strong>님(<strong>${pArch}</strong> · ${currentPartner.shareCode})이 2인 궁합 비교를 보냈습니다! 60초 테스트를 마치면 바로 커플 케미 리포트가 열립니다.`
+        : `💘 <strong>${escapeHtml(currentPartner.name)}</strong> (<strong>${pArch}</strong> · ${currentPartner.shareCode}) invited you to compare your 2027 chemistry! Finish the 60s test to unlock your Couple Report.`;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function startQuiz() {
+      qIndex = 0;
+      answers = [];
+      document.getElementById('startSection').style.display = 'none';
+      document.getElementById('resultSection').classList.remove('active');
+      document.getElementById('quizSection').classList.add('active');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = E.QUESTIONS[qIndex][lang];
+      const pct = Math.round(((qIndex + 1) / E.QUESTIONS.length) * 100);
+      document.getElementById('qCounter').textContent = (lang === 'ko' ? '질문 ' : 'Question ') + (qIndex + 1) + ' / ' + E.QUESTIONS.length;
+      document.getElementById('qPct').textContent = pct + '%';
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('qTitle').textContent = q.prompt;
+      const box = document.getElementById('qOptions');
+      box.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.textContent = opt.label;
+        btn.onclick = () => pickAnswer(idx);
+        box.appendChild(btn);
+      });
+    }
+
+    function pickAnswer(idx) {
+      answers[qIndex] = idx;
+      if (qIndex < E.QUESTIONS.length - 1) {
+        qIndex++;
+        renderQuestion();
+      } else {
+        currentResult = E.scoreAnswers(answers);
+        document.getElementById('quizSection').classList.remove('active');
+        document.getElementById('resultSection').classList.add('active');
+        renderResult();
+        if (currentPartner) {
+          runCompare(true);
+          switchTab('couple');
+        } else {
+          switchTab('solo');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function renderResult() {
+      const t = I18N[lang];
+      const info = currentResult.archetype[lang];
+      const uname = (document.getElementById('userName').value || '').trim();
+      document.getElementById('resCode').textContent =
+        `LC-${currentResult.shareCode} · ${lang === 'ko' ? '상위' : 'RARITY'} ${currentResult.rarity}%` + (uname ? ` · ${uname}` : '');
+      document.getElementById('resName').textContent = info.name;
+      document.getElementById('resTagline').textContent = info.tagline;
+
+      const axesHtml = ['sec', 'anx', 'avo', 'mag'].map((k) => `
+        <div class="axis-box">
+          <div class="axis-head"><span>${t.axes[k]}</span><span>${currentResult.axes[k]}%</span></div>
+          <div class="bar-bg"><div class="bar-fg" style="width:${currentResult.axes[k]}%"></div></div>
+        </div>
+      `).join('');
+      document.getElementById('axesGrid').innerHTML = axesHtml;
+
+      document.getElementById('insightsGrid').innerHTML = `
+        <div class="insight-card"><div class="insight-label">✦ ${t.labels.superpower}</div><div class="insight-text">${info.superpower}</div></div>
+        <div class="insight-card"><div class="insight-label">⚑ ${t.labels.redFlag}</div><div class="insight-text">${info.redFlag}</div></div>
+        <div class="insight-card"><div class="insight-label">♥ ${t.labels.idealMatch}</div><div class="insight-text">${info.idealMatch}</div></div>
+        <div class="insight-card"><div class="insight-label">★ ${t.labels.forecast}</div><div class="insight-text">${info.forecast2027}</div></div>
+        <div class="insight-card" style="grid-column:1/-1;"><div class="insight-label">🥂 ${t.labels.dateVibe}</div><div class="insight-text">${info.dateVibe}</div></div>
+      `;
+    }
+
+    function switchTab(tab) {
+      const isSolo = tab === 'solo';
+      document.getElementById('soloPane').style.display = isSolo ? 'block' : 'none';
+      document.getElementById('couplePane').style.display = isSolo ? 'none' : 'block';
+      document.getElementById('tabSoloBtn').classList.toggle('active', isSolo);
+      document.getElementById('tabCoupleBtn').classList.toggle('active', !isSolo);
+    }
+
+    function runCompare(silent) {
+      if (!currentResult) return;
+      const codeRaw = document.getElementById('partnerCodeInput').value;
+      const decoded = E.decodeShareCode(codeRaw);
+      const out = document.getElementById('coupleOutput');
+      if (!decoded) {
+        if (!silent) out.innerHTML = `<p style="color:#fda4af;font-weight:700;">${I18N[lang].invalidCode}</p>`;
+        return;
+      }
+      const pName = (document.getElementById('partnerNameInput').value || '').trim() || (lang === 'ko' ? '상대방' : 'Partner');
+      currentPartner = { ...decoded, name: pName };
+      lastComparison = E.compareProfiles(currentResult, currentPartner);
+      renderCoupleOutput();
+    }
+
+    function renderCoupleOutput() {
+      if (!lastComparison || !currentPartner || !currentResult) return;
+      const c = lastComparison;
+      const myName = (document.getElementById('userName').value || '').trim() || (lang === 'ko' ? '나' : 'You');
+      const myArch = currentResult.archetype[lang].name;
+      const pArch = currentPartner.archetype[lang].name;
+      const t = I18N[lang];
+      document.getElementById('coupleOutput').innerHTML = `
+        <div class="result-hero" style="margin-top:10px;margin-bottom:0;">
+          <div class="code-badge">${escapeHtml(myName)} (${myArch}) × ${escapeHtml(currentPartner.name)} (${pArch})</div>
+          <h3 class="arch-name" style="font-size:1.55rem;">${c.tier[lang]} · ${c.overall}%</h3>
+          <div class="score-trio">
+            <div class="score-pill"><div class="score-num">${c.chemistry}%</div><div class="score-cap">${lang === 'ko' ? '설렘 케미' : 'Chemistry'}</div></div>
+            <div class="score-pill"><div class="score-num">${c.stability}%</div><div class="score-cap">${lang === 'ko' ? '장기 안정성' : 'Stability'}</div></div>
+            <div class="score-pill"><div class="score-num">${c.whoTextsFirstScore}%</div><div class="score-cap">${lang === 'ko' ? '먼저 연락 확률' : 'You Text First'}</div></div>
+          </div>
+          <div class="insights-grid" style="margin-bottom:12px;">
+            <div class="insight-card"><div class="insight-label">${lang === 'ko' ? '⚡ 핵심 갈등 트리거' : '⚡ Main Conflict Trigger'}</div><div class="insight-text">${c.trigger[lang]}</div></div>
+            <div class="insight-card"><div class="insight-label">${lang === 'ko' ? '🔑 2027 커플 치트키' : '🔑 2027 Couple Ritual'}</div><div class="insight-text">${c.ritual[lang]}</div></div>
+          </div>
+          <div class="actions-row" style="margin-bottom:0;">
+            <button class="btn btn-primary" onclick="downloadCard('story', true)">${t.dlCoupleStory}</button>
+            <button class="btn btn-gold" onclick="downloadCard('social', true)">${t.dlCoupleSocial}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyChallengeLink() {
+      if (!currentResult) return;
+      const uname = (document.getElementById('userName').value || '').trim();
+      const base = window.location.origin + window.location.pathname;
+      const url = `${base}?p=${currentResult.shareCode}` + (uname ? `&n=${encodeURIComponent(uname)}` : '');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      const toast = document.getElementById('copyToast');
+      toast.textContent = I18N[lang].copied + ' (' + url + ')';
+      toast.style.display = 'block';
+    }
+
+    function retakeQuiz() {
+      currentResult = null;
+      lastComparison = null;
+      document.getElementById('resultSection').classList.remove('active');
+      document.getElementById('startSection').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxW, lineH, maxLines) {
+      const words = text.split(' ');
+      let line = '';
+      let count = 0;
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? line + ' ' + words[i] : words[i];
+        if (ctx.measureText(test).width > maxW && line) {
+          ctx.fillText(line, x, y + count * lineH);
+          line = words[i];
+          count++;
+          if (count >= maxLines - 1) break;
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, x, y + count * lineH);
+    }
+
+    function downloadCard(format, isCouple) {
+      if (!currentResult) return;
+      const canvas = document.getElementById('exportCanvas');
+      const isStory = format === 'story';
+      const W = isStory ? 1080 : 1200;
+      const H = isStory ? 1920 : 630;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // Luxury dark gradient background
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#0a0612');
+      grad.addColorStop(0.55, '#190f28');
+      grad.addColorStop(1, '#261024');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Glow orbs
+      const g1 = ctx.createRadialGradient(W * 0.2, H * 0.15, 10, W * 0.2, H * 0.15, W * 0.48);
+      g1.addColorStop(0, 'rgba(244,63,94,0.30)');
+      g1.addColorStop(1, 'rgba(244,63,94,0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, H);
+
+      const g2 = ctx.createRadialGradient(W * 0.85, H * 0.85, 10, W * 0.85, H * 0.85, W * 0.45);
+      g2.addColorStop(0, 'rgba(232,196,136,0.22)');
+      g2.addColorStop(1, 'rgba(232,196,136,0)');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, W, H);
+
+      // Frame border
+      ctx.strokeStyle = 'rgba(232,196,136,0.42)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(36, 36, W - 72, H - 72);
+
+      const pad = isStory ? 84 : 74;
+      ctx.fillStyle = '#e8c488';
+      ctx.font = `700 ${isStory ? 30 : 22}px sans-serif`;
+      ctx.fillText('♥ LOVECODE 2027 · QUIETSTACK LABS', pad, isStory ? 128 : 96);
+
+      if (isCouple && lastComparison && currentPartner) {
+        const c = lastComparison;
+        const myName = (document.getElementById('userName').value || '').trim() || (lang === 'ko' ? '나' : 'You');
+        const myArch = currentResult.archetype[lang].name;
+        const pArch = currentPartner.archetype[lang].name;
+
+        ctx.fillStyle = '#faf7ff';
+        ctx.font = `700 ${isStory ? 66 : 44}px Georgia, serif`;
+        ctx.fillText(`${myName} × ${currentPartner.name}`, pad, isStory ? 260 : 175);
+
+        ctx.fillStyle = '#fda4af';
+        ctx.font = `700 ${isStory ? 38 : 26}px sans-serif`;
+        ctx.fillText(`${myArch}  +  ${pArch}`, pad, isStory ? 330 : 222);
+
+        ctx.fillStyle = '#e8c488';
+        ctx.font = `900 ${isStory ? 170 : 96}px Georgia, serif`;
+        ctx.fillText(`${c.overall}%`, pad, isStory ? 560 : 340);
+
+        ctx.fillStyle = '#faf7ff';
+        ctx.font = `700 ${isStory ? 44 : 30}px sans-serif`;
+        ctx.fillText(c.tier[lang], isStory ? pad : pad + 260, isStory ? 640 : 318);
+
+        ctx.fillStyle = '#d6cae8';
+        ctx.font = `600 ${isStory ? 34 : 22}px sans-serif`;
+        ctx.fillText(
+          `${lang === 'ko' ? '설렘 케미' : 'Chemistry'} ${c.chemistry}%   ·   ${lang === 'ko' ? '안정성' : 'Stability'} ${c.stability}%`,
+          isStory ? pad : pad + 260,
+          isStory ? 710 : 356
+        );
+
+        ctx.fillStyle = '#ece6f5';
+        ctx.font = `400 ${isStory ? 34 : 22}px sans-serif`;
+        wrapCanvasText(ctx, c.ritual[lang], pad, isStory ? 840 : 440, W - pad * 2, isStory ? 50 : 32, 4);
+      } else {
+        const info = currentResult.archetype[lang];
+        const uname = (document.getElementById('userName').value || '').trim();
+        ctx.fillStyle = '#fda4af';
+        ctx.font = `700 ${isStory ? 32 : 22}px monospace`;
+        ctx.fillText(`CODE: LC-${currentResult.shareCode}  ·  TOP ${currentResult.rarity}%` + (uname ? `  ·  ${uname}` : ''), pad, isStory ? 210 : 142);
+
+        ctx.fillStyle = '#faf7ff';
+        ctx.font = `700 ${isStory ? 88 : 58}px Georgia, serif`;
+        ctx.fillText(info.name, pad, isStory ? 330 : 224);
+
+        ctx.fillStyle = '#e2d6f5';
+        ctx.font = `400 ${isStory ? 36 : 24}px sans-serif`;
+        wrapCanvasText(ctx, info.tagline, pad, isStory ? 415 : 276, W - pad * 2, isStory ? 50 : 34, 3);
+
+        // Bars
+        const tAxes = I18N[lang].axes;
+        const keys = ['sec', 'anx', 'avo', 'mag'];
+        keys.forEach((k, i) => {
+          const val = currentResult.axes[k];
+          const bx = isStory ? pad : (pad + (i % 2) * 530);
+          const by = isStory ? (620 + i * 125) : (368 + Math.floor(i / 2) * 76);
+          const bw = isStory ? (W - pad * 2) : 480;
+          ctx.fillStyle = '#faf7ff';
+          ctx.font = `700 ${isStory ? 30 : 20}px sans-serif`;
+          ctx.fillText(`${tAxes[k]}  ${val}%`, bx, by);
+          ctx.fillStyle = 'rgba(255,255,255,0.12)';
+          ctx.fillRect(bx, by + 16, bw, isStory ? 22 : 14);
+          ctx.fillStyle = '#f43f5e';
+          ctx.fillRect(bx, by + 16, Math.round(bw * val / 100), isStory ? 22 : 14);
+        });
+
+        if (isStory) {
+          ctx.fillStyle = '#e8c488';
+          ctx.font = '700 30px sans-serif';
+          ctx.fillText('2027 LOVE FORECAST', pad, 1210);
+          ctx.fillStyle = '#faf7ff';
+          ctx.font = '400 36px sans-serif';
+          wrapCanvasText(ctx, info.forecast2027, pad, 1270, W - pad * 2, 52, 4);
+
+          ctx.fillStyle = '#fda4af';
+          ctx.font = '700 30px sans-serif';
+          ctx.fillText('BEST 2027 MATCH', pad, 1540);
+          ctx.fillStyle = '#faf7ff';
+          ctx.font = '700 44px Georgia, serif';
+          ctx.fillText(info.idealMatch, pad, 1605);
+        }
+      }
+
+      ctx.fillStyle = '#b6aac8';
+      ctx.font = `600 ${isStory ? 28 : 19}px monospace`;
+      ctx.fillText('quietstack-labs.github.io/lovecode-2027', pad, H - (isStory ? 96 : 64));
+
+      const link = document.createElement('a');
+      link.download = `lovecode-2027-${isCouple ? 'couple-' : ''}${format}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    checkUrlPartner();
+    applyI18n();
+  </script>
+</body>
+</html>
