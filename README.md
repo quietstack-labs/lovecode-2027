@@ -7,7 +7,7 @@ Live interactive bilingual (EN / KO) web app: **https://quietstack-labs.github.i
 - 8 iconic LoveCode Archetypes + 4-axis attachment/chemistry balance
 - Built-in 2-person compatibility compare via URL (`?p=<code>&n=<name>`)
 - Instant HTML5 Canvas PNG export (`1080x1920` IG Story & `1200x630` Social)
-- Full Playbook Kit ($9 on Gumroad, `$5.40` with `CYBER40`)
+- Full Playbook Kit ($9 on Gumroad)
 
 ## License
 MIT
